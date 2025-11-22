@@ -1,0 +1,6 @@
+# Force detection
+*.java linguist-language=Java
+*.html linguist-language=HTML
+
+# Ignore generated files
+target/* linguist-generated=true
