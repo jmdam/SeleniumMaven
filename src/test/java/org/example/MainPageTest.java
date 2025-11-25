@@ -9,9 +9,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import org.example.FlightPage.City;
 
-
-
-
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class MainPageTest {
 

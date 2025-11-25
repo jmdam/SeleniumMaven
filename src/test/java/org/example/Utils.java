@@ -80,12 +80,10 @@ public class Utils {
     }
 
     public static void waitForAnimations(WebDriver driver) {
-        try {
-            Thread.sleep(300); // Pequeña espera para animaciones CSS
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            log.warn("Animation wait interrupted", e);
-        }
+        new WebDriverWait(driver, Duration.ofSeconds(5))
+                .until(d -> ((JavascriptExecutor) d)
+                        .executeScript("return document.getAnimations().every(a => a.playState === 'finished');")
+                        .equals(true));
     }
 
     public static Object executeScript(WebDriver driver, String script, Object... args) {

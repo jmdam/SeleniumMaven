@@ -61,7 +61,6 @@ public class FlightPageActions {
         flightPage.searchButton().click();
         Utils.waitForPageLoad(driver);
         wait.until(ExpectedConditions.visibilityOf(flightPage.resultsContainer()));
-
         return this;
     }
 
@@ -73,7 +72,7 @@ public class FlightPageActions {
 
         Select select = new Select(flightPage.getSortDd());
         select.selectByValue(sortBy);
-        Utils.waitForPageLoad(driver);
+        Utils.waitForAnimations(driver);
 
         if ("asc".equalsIgnoreCase(sortBy)) {
             isAscendingOrder(getUsdResultSummaries());
