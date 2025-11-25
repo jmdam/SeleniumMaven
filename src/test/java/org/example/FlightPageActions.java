@@ -1,5 +1,6 @@
 package org.example;
 
+import org.jetbrains.annotations.NotNull;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -7,6 +8,7 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.example.FlightPage.*;
 
 import java.time.Duration;
 import java.time.LocalDate;
@@ -17,9 +19,8 @@ import java.util.*;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-import static org.example.Utils.waitForPageLoad;
+import static org.example.Utils.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 public class FlightPageActions {
@@ -39,13 +40,13 @@ public class FlightPageActions {
         this.wait = new WebDriverWait(driver, DEFAULT_WAIT);
     }
 
-    public FlightPageActions enterRoute(FlightPage.FlightDestination from, FlightPage.FlightDestination to) {
+    public FlightPageActions enterRoute(@NotNull City from, @NotNull City to) {
         clearAndType(flightPage.flightFromField(), from.getCode());
         clearAndType(flightPage.flightToField(), to.getCode());
         return this;
     }
 
-    public FlightPageActions enterDates(LocalDate departingDate, LocalDate returningDate, DateTimeFormatter formatter) {
+    public FlightPageActions enterDates(LocalDate departingDate, LocalDate returningDate, @NotNull DateTimeFormatter formatter) {
         clearAndType(flightPage.departingField(), formatter.format(departingDate));
         clearAndType(flightPage.returningField(), formatter.format(returningDate));
         return this;
@@ -68,7 +69,7 @@ public class FlightPageActions {
         return flightPage.resultsContainer();
     }
 
-    public FlightPageActions sortBy( String sortBy) {
+    public void sortBy( String sortBy) {
 
         Select select = new Select(flightPage.getSortDd());
         select.selectByValue(sortBy);
@@ -80,7 +81,6 @@ public class FlightPageActions {
             isDescendingOrder(getUsdResultSummaries());
         }
 
-        return this;
     }
 
     public FlightPageActions sortByAscending() {
@@ -93,7 +93,6 @@ public class FlightPageActions {
         return this;
     }
 
-
     public List<Integer> getUsdResultSummaries() {
         Pattern usdPattern = Pattern.compile("USD\\s*\\$(\\d+(?:,\\d{3})*)");
 
@@ -103,7 +102,7 @@ public class FlightPageActions {
                 .filter(text -> !text.isEmpty())
                 .flatMap(text -> usdPattern.matcher(text).results()
                         .map(m -> m.group(1)))
-                .map(s -> s.replace(",", "")) // quitar comas
+                .map(s -> s.replace(",", ""))
                 .map(Integer::parseInt)
                 .collect(Collectors.toList());
     }
@@ -111,17 +110,12 @@ public class FlightPageActions {
     public void isAscendingOrder(List<Integer> priceStrings) {
         List<Integer> sorted = new ArrayList<>(priceStrings);
         Collections.sort(sorted);
-        assertEquals(sorted, priceStrings, "The list is not in  ascendant order" + priceStrings);
+        assertEquals(sorted, priceStrings, "The list is not in ascendant order" + priceStrings);
     }
 
     public void isDescendingOrder(List<Integer> priceStrings) {
         List<Integer> sorted = new ArrayList<>(priceStrings);
         sorted.sort(Collections.reverseOrder());
-        assertEquals(sorted, priceStrings, "The list is not in  descendent order" + priceStrings);
-    }
-
-    private void clearAndType(WebElement element, String value) {
-        element.sendKeys("");
-        element.sendKeys(value);
+        assertEquals(sorted, priceStrings, "The list is not in descendent order" + priceStrings);
     }
 }

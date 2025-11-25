@@ -43,7 +43,7 @@ public class FlightPage {
         PageFactory.initElements(driver, this);
     }
 
-    public enum FlightDestination {
+    public enum City {
         MERIDA("merica", "Merida"),
         SAN_LUIS_POTOSI("slp", "San Luis Potosi"),
         CDMX("cdmx", "CDMX"),
@@ -54,7 +54,7 @@ public class FlightPage {
         private final String code;
         private final String displayName; 
 
-        FlightDestination(String code, String displayName) {
+        City(String code, String displayName) {
             this.code = code;
             this.displayName = displayName;
         }

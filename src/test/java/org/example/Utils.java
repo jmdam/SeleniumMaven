@@ -2,6 +2,7 @@ package org.example;
 
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,9 +12,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
 
-/**
- * Utilidades comunes para los tests de Selenium.
- */
 public class Utils {
 
     private static final Logger log = LoggerFactory.getLogger(Utils.class);
@@ -42,7 +40,6 @@ public class Utils {
         waitForPageLoad(driver, Duration.ofSeconds(30));
     }
 
-
     public static void waitForPageLoad(WebDriver driver, Duration timeout) {
         log.debug("Waiting for page to load...");
 
@@ -61,11 +58,9 @@ public class Utils {
         waitForAjaxComplete(driver, Duration.ofSeconds(10));
     }
 
-
     public static void waitForAjaxComplete(WebDriver driver, Duration timeout) {
         JavascriptExecutor js = (JavascriptExecutor) driver;
 
-        // Verifica si jQuery está presente
         Boolean jQueryPresent = (Boolean) js.executeScript(
                 "return typeof jQuery != 'undefined'");
 
@@ -84,7 +79,6 @@ public class Utils {
         }
     }
 
-
     public static void waitForAnimations(WebDriver driver) {
         try {
             Thread.sleep(300); // Pequeña espera para animaciones CSS
@@ -94,15 +88,18 @@ public class Utils {
         }
     }
 
-
     public static Object executeScript(WebDriver driver, String script, Object... args) {
         JavascriptExecutor js = (JavascriptExecutor) driver;
         return js.executeScript(script, args);
     }
 
-
     public static void scrollToElement(WebDriver driver, Object element) {
         executeScript(driver, "arguments[0].scrollIntoView(true);", element);
         waitForAnimations(driver);
+    }
+
+    public static void clearAndType(WebElement element, String value) {
+        element.sendKeys("");
+        element.sendKeys(value);
     }
 }
